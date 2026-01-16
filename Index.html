@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vijju 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  /* General Styles */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Roboto', sans-serif; background:#0b0f1a; color:#fff; overflow-x:hidden; }
+  a { text-decoration:none; color:inherit; }
+  nav { position:fixed; top:0; left:0; right:0; display:flex; justify-content:center; gap:20px; padding:15px; backdrop-filter:blur(10px); background:rgba(0,0,0,0.5); z-index:1000; }
+  nav a:hover { color:#ff4d6d; }
+  section { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:100px 20px 50px; }
+  h1 { font-family:'Playfair Display', serif; font-size:3rem; background:linear-gradient(90deg, #ff6ec7, #cdb4ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  h2 { font-size:2rem; margin-bottom:15px; background:linear-gradient(90deg,#ff6ec7,#cdb4ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  p { font-size:1.1rem; line-height:1.6; max-width:700px; margin:10px auto; }
+  .card { background:rgba(255,255,255,0.05); backdrop-filter:blur(10px); padding:25px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.6); margin:20px 0; }
+  button { padding:12px 25px; border:none; border-radius:25px; font-size:1rem; cursor:pointer; background:linear-gradient(90deg,#ff6ec7,#cdb4ff); color:white; transition:0.3s; }
+  button:hover { transform:scale(1.05); }
+  .hidden { display:none; }
+  footer { padding:20px; text-align:center; color:#aaa; }
+  /* Countdown */
+  .countdown { display:flex; justify-content:center; gap:15px; margin-top:25px; flex-wrap:wrap; }
+  .time-box { background:rgba(255,255,255,0.1); padding:15px 20px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.5); min-width:70px; }
+  .time-box span { font-size:1.8rem; display:block; }
+  .time-box small { font-size:0.8rem; color:#ccc; }
+  /* Floating Hearts */
+  .heart { position:absolute; font-size:20px; animation:float 6s linear infinite; }
+  @keyframes float { 0% { transform:translateY(100vh) rotate(0deg); opacity:1; } 100% { transform:translateY(-50px) rotate(360deg); opacity:0; } }
+</style>
+</head>
+<body><!-- Navigation --><nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#message">Message</a>
+  <a href="#surprise">Surprise</a>
+</nav><!-- Hero Section --><section id="home">
+  <h1>Happy Birthday Vijjuluuuuuuu 🫶🏻❤️</h1>
+  <p>To my Picchii ✨🙃💜</p>
+  <div class="countdown">
+    <div class="time-box"><span id="days">0</span><small>Days</small></div>
+    <div class="time-box"><span id="hours">0</span><small>Hours</small></div>
+    <div class="time-box"><span id="minutes">0</span><small>Minutes</small></div>
+    <div class="time-box"><span id="seconds">0</span><small>Seconds</small></div>
+  </div>
+</section><!-- About Section --><section id="about">
+  <div class="card">
+    <h2>About You 🌙</h2>
+    <p>Pichi ❤️... Nuvvu naa life lo ki vachaka .. completely changed ✨🫶🏻... so many beautiful memories 🩷...<br>Today's your birthday, enjoy Pichi 🤍...<br>Niku antha manchey jaragali ani heartful ga korukuntunna maa 💓😄...<br>Don't worry antha manchey jaruguthundhi 🙃.. be positive like my Vijju 😋</p>
+  </div>
+</section><!-- Message Section --><section id="message">
+  <div class="card">
+    <h2>My Heart Says 💌</h2>
+    <p>Vijju ❤️ ... Nenu chala thappulu chesi undachu .. nenu chesina prarhidhi niku telusu ✨...<br>Nenu thappu kavachu but na love matram 💯 genuine raa 🥺...<br>and sorry emotional avvaku 🙂..<br><br>Okati chepdham ani undhi..<br>Na bad days lo nuvvu na pakkana unnav, and good days lo kuda always na pakkana unnav...<br>Thanks maa 🙃.. trading cheyamani force chesthunanduku...<br><br>And I promise you raa ... always there for you 🩷</p>
+  </div>
+</section><!-- Surprise Section --><section id="surprise">
+  <h2>One Last Thing 🎁</h2>
+  <button onclick="reveal()">Open My Heart</button>
+  <div id="secret" class="card hidden" style="margin-top:20px">
+    <p>Kutty 🩷, will you choose me… not just today,<br>but in every version of tomorrow?<br><br>I choose you — in everything.</p>
+    <p style="margin-top:20px;font-style:italic;color:#ffd6e0">Always waiting for you 💓…<br>Nenu ninnu appudeyna accept chestha .. because trust you 💗🫠</p>
+  </div>
+</section><!-- Footer --><footer>Made with endless love 💗</footer><!-- Audio --><audio id="music" src="dheema.mp3" loop></audio>
+
+<!-- Floating Hearts Container --><script>
+// Countdown Timer
+const targetDate = new Date('February 22, 2026 00:00:00').getTime();
+const d = document.getElementById('days');
+const h = document.getElementById('hours');
+const m = document.getElementById('minutes');
+const s = document.getElementById('seconds');
+setInterval(()=>{
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+  if(diff <= 0){ d.textContent=h.textContent=m.textContent=s.textContent=0; document.getElementById('music').play(); return; }
+  d.textContent=Math.floor(diff/(1000*60*60*24));
+  h.textContent=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  m.textContent=Math.floor((diff%(1000*60*60))/(1000*60));
+  s.textContent=Math.floor((diff%(1000*60))/1000);
+},1000);
+
+// Reveal Surprise Message
+function reveal(){
+  document.getElementById('secret').classList.remove('hidden');
+  document.getElementById('music').play();
+}
+
+// Floating Hearts Animation
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (10 + Math.random()*20) + 'px';
+  heart.style.animationDuration = (4 + Math.random()*3) + 's';
+  heart.textContent = '💓';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+// Smooth Scroll
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+</script></body>
+</html>
